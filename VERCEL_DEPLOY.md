@@ -67,9 +67,9 @@ On the configuration screen:
 
 | Variable Name                   | Value                                            |
 | ------------------------------- | ------------------------------------------------ |
-| `NEXT_PUBLIC_SUPABASE_URL`      | `https://kflwwblkuaeskwjxyucr.supabase.co`       |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `sb_publishable_XbXJxhT4LKAkbSaipZfzvw__CAACeZk` |
-| `SUPABASE_SERVICE_ROLE_KEY`     | `sb_secret_DbktFr5-2cRviVOsZt4cmA_1IVGwt3c`      |
+| `NEXT_PUBLIC_SUPABASE_URL`      | `https://your-project-ref.supabase.co`       |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `your-supabase-anon-key` |
+| `SUPABASE_SERVICE_ROLE_KEY`     | `your-supabase-service-role-key`      |
 | `STRIPE_SECRET_KEY`             | Your Stripe secret key                           |
 | `STRIPE_WEBHOOK_SECRET`         | Your webhook signing secret                      |
 

@@ -88,7 +88,10 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
     const newProfile: UserProfile = {
       id: user.id,
       email: user.email || "",
-      role: "admin" as UserRole, // First user is admin
+      // Least-privileged role by default. Never auto-grant admin: anyone who
+      // can sign in (including paying customers) would otherwise become one.
+      // Promote real admins by hand in the profiles table.
+      role: "sales_rep" as UserRole,
       full_name: user.email?.split("@")[0] || "User",
       created_at: new Date().toISOString(),
     };

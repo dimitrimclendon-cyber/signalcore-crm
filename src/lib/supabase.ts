@@ -1,9 +1,30 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+let client: SupabaseClient | null = null;
 
-export const supabase = createClient(supabaseUrl, supabaseKey);
+function getClient(): SupabaseClient {
+  if (client) return client;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    throw new Error(
+      "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (Vercel project settings, or .env.local for local work)."
+    );
+  }
+  client = createClient(url, key);
+  return client;
+}
+
+// Lazy client: nothing is created until it is first used, so a missing
+// environment variable can no longer crash the build at import time. Existing
+// `import { supabase } from "@/lib/supabase"` code keeps working unchanged.
+export const supabase = new Proxy({} as SupabaseClient, {
+  get(_target, prop) {
+    const c = getClient();
+    const value = (c as any)[prop];
+    return typeof value === "function" ? value.bind(c) : value;
+  },
+});
 
 // Types for database tables
 export interface Contractor {
